@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="glass" style="padding: 2rem; border-radius: 16px;">
+    <h2>Mark Attendance</h2>
+    
+    <form method="POST" action="{{ url_for('mark_attendance') }}">
+        <div class="form-group" style="max-width: 300px;">
+            <label for="course_name">Course Name</label>
+            <input type="text" id="course_name" name="course_name" required placeholder="e.g., Software Engineering">
+        </div>
+        
+        <div class="form-group" style="max-width: 300px;">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required value="{{ today }}" max="{{ today }}">
+        </div>
+
+        <h3>Student List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Attendance Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.username }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>
+                        <label style="display: inline; margin-right: 1rem;">
+                            <input type="radio" name="status_{{ student.id }}" value="Present" required> Present
+                        </label>
+                        <label style="display: inline; margin-right: 1rem;">
+                            <input type="radio" name="status_{{ student.id }}" value="Absent"> Absent
+                        </label>
+                        <label style="display: inline;">
+                            <input type="radio" name="status_{{ student.id }}" value="Late"> Late
+                        </label>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn" style="margin-top: 2rem; max-width: 200px;">Submit Attendance</button>
+    </form>
+</div>
+{% endblock %}
